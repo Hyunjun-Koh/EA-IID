@@ -120,6 +120,17 @@
     .col-heads div:not(:first-child){display:none;}
   }
 
+
+  /* albedo pixel-plot analysis */
+  .ap-scroll{overflow-x:auto;}
+  .ap-grid{display:grid;grid-template-columns:28px 499fr 498fr 884fr 499fr 881fr;gap:8px 10px;min-width:820px;align-items:center;}
+  .ap-group{text-align:center;font-family:var(--serif);font-size:17px;font-weight:600;color:#111214;padding-bottom:6px;border-bottom:1px solid var(--line);}
+  .ap-group.ours{color:var(--accent);}
+  .ap-head{text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+  .ap-row{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+  .ap-cell{border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#fff;}
+  .ap-cell img{width:100%;display:block;}
+
   /* results */
   .results-figure{margin-top:8px;}
 
@@ -132,6 +143,7 @@
   <div class="container">
     <a href="#overview-fig">Overview</a>
     <a href="#decomposition">Decomposition</a>
+    <a href="#albedo-consistency">Albedo Analysis</a>
     <a href="#results">Results</a>
   </div>
 </nav>
@@ -195,10 +207,46 @@
       <div class="decomp-cell"><img src="figure/image2_shading_hr.jpg" alt="Shading of image 2"></div>
     </div>
 
-    <figure style="margin-top:40px;">
-      <img src="figure/albedo_pixel_value.jpg" alt="Albedo pixel value comparison with RGB-X across exposures">
-      <figcaption>Albedo consistency across exposures. Pixel values along the red line are plotted for under-exposed, over-exposed and expert-retouched (Expert C) inputs. Compared with RGB-X, our albedo Â keeps nearly identical pixel values regardless of exposure.</figcaption>
-    </figure>
+  </div>
+</section>
+
+<section id="albedo-consistency">
+  <div class="kicker">Pixel-Level Analysis</div>
+  <h2 class="sec-title">Is the Albedo Really Exposure-Invariant?</h2>
+  <p class="sec-desc">We trace RGB values along the red vertical line of each predicted albedo. With RGB-X, the albedo profile drifts as the input exposure changes. Our albedo Â keeps almost the same profile for under-exposed, over-exposed and expert-retouched inputs.</p>
+
+  <div class="container ap-scroll">
+    <div class="ap-grid">
+      <div></div><div></div>
+      <div class="ap-group" style="grid-column:span 2;">RGB-X (𝓜<sub>iid</sub>)</div>
+      <div class="ap-group ours" style="grid-column:span 2;">Ours (Â<sub>i</sub>)</div>
+
+      <div></div>
+      <div class="ap-head">Input</div>
+      <div class="ap-head">Albedo</div>
+      <div class="ap-head">Pixel Plot</div>
+      <div class="ap-head">Albedo</div>
+      <div class="ap-head">Pixel Plot</div>
+
+      <div class="ap-row">Under</div>
+      <div class="ap-cell"><img src="figure/albedo_plot/under_input.jpg" alt="Under input" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/under_rgbx_albedo.jpg" alt="RGB-X albedo, Under" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/under_rgbx_plot.png" alt="RGB-X pixel plot, Under" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/under_ours_albedo.jpg" alt="Our albedo, Under" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/under_ours_plot.png" alt="Our pixel plot, Under" loading="lazy"></div>
+      <div class="ap-row">Over</div>
+      <div class="ap-cell"><img src="figure/albedo_plot/over_input.jpg" alt="Over input" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/over_rgbx_albedo.jpg" alt="RGB-X albedo, Over" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/over_rgbx_plot.png" alt="RGB-X pixel plot, Over" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/over_ours_albedo.jpg" alt="Our albedo, Over" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/over_ours_plot.png" alt="Our pixel plot, Over" loading="lazy"></div>
+      <div class="ap-row">Expert C</div>
+      <div class="ap-cell"><img src="figure/albedo_plot/expert_input.jpg" alt="Expert C input" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/expert_rgbx_albedo.jpg" alt="RGB-X albedo, Expert C" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/expert_rgbx_plot.png" alt="RGB-X pixel plot, Expert C" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/expert_ours_albedo.jpg" alt="Our albedo, Expert C" loading="lazy"></div>
+      <div class="ap-cell"><img src="figure/albedo_plot/expert_ours_plot.png" alt="Our pixel plot, Expert C" loading="lazy"></div>
+    </div>
   </div>
 </section>
 
