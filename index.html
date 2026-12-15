@@ -97,7 +97,7 @@
   .ev-ticks span.on{color:#fff;}
   .dial-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   .panel{position:relative;border-radius:10px;overflow:hidden;border:1px solid #2b2c33;background:#000;}
-  .panel img{display:block;width:100%;aspect-ratio:1160/772;object-fit:cover;transition:opacity .12s;}
+  .panel img{display:block;width:100%;height:auto;}
   .panel .lab{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.05em;text-transform:uppercase;background:rgba(15,16,19,.75);color:#fff;padding:4px 10px;border-radius:6px;}
   .panel.key{outline:2px solid #f3c27a;outline-offset:-2px;}
   .panel.key .lab{background:#f3c27a;color:var(--ink);}
@@ -228,10 +228,10 @@
       <div class="ev-ticks" id="dialTicks"><span class="on">Exposure 1</span><span>2</span><span>3</span><span>4</span><span>Exposure 5</span></div>
     </div>
     <div class="dial-grid">
-      <div class="panel key"><img id="dI" src="figure/dial/cafe_I1.jpg" alt="Input"><span class="lab">Input I · changes</span></div>
-      <div class="panel"><img id="dA" src="figure/dial/cafe_A1.jpg" alt="Predicted albedo"><span class="lab">Albedo Â</span></div>
-      <div class="panel"><img id="dS" src="figure/dial/cafe_S1.jpg" alt="Predicted shading"><span class="lab">Calibrated shading Ŝ</span></div>
-      <div class="panel"><img id="dR" src="figure/dial/cafe_R1.jpg" alt="Corrected output"><span class="lab">Corrected output Î</span></div>
+      <div class="panel key"><img id="dI" src="figure/dial/cafe_I1.jpg?v=2" alt="Input"><span class="lab">Input I · changes</span></div>
+      <div class="panel"><img id="dA" src="figure/dial/cafe_A1.jpg?v=2" alt="Predicted albedo"><span class="lab">Albedo Â</span></div>
+      <div class="panel"><img id="dS" src="figure/dial/cafe_S1.jpg?v=2" alt="Predicted shading"><span class="lab">Calibrated shading Ŝ</span></div>
+      <div class="panel"><img id="dR" src="figure/dial/cafe_R1.jpg?v=2" alt="Corrected output"><span class="lab">Corrected output Î</span></div>
     </div>
     <p class="dial-note">Five bracketed exposures from the MSEC dataset.</p>
   </div>
@@ -384,7 +384,7 @@
 (function(){
   var scene='cafe', ev=1, timer=null, $=function(id){return document.getElementById(id);};
   function show(){
-    ['I','A','S','R'].forEach(function(k){ $('d'+k).src='figure/dial/'+scene+'_'+k+ev+'.jpg'; });
+    ['I','A','S','R'].forEach(function(k){ $('d'+k).src='figure/dial/'+scene+'_'+k+ev+'.jpg?v=2'; });
     var t=$('dialTicks').children; for(var i=0;i<t.length;i++) t[i].classList.toggle('on',i===ev-1);
     $('dialEv').value=ev;
   }
@@ -399,7 +399,7 @@
     var dir=1; this.textContent='❚❚ Pause';
     timer=setInterval(function(){ if(ev===5) dir=-1; if(ev===1) dir=1; ev+=dir; show(); },700);
   });
-  ['cafe','doll'].forEach(function(s){ ['I','A','S','R'].forEach(function(k){ for(var i=1;i<=5;i++) (new Image()).src='figure/dial/'+s+'_'+k+i+'.jpg'; }); });
+  ['cafe','doll'].forEach(function(s){ ['I','A','S','R'].forEach(function(k){ for(var i=1;i<=5;i++) (new Image()).src='figure/dial/'+s+'_'+k+i+'.jpg?v=2'; }); });
   $('bibCopy').addEventListener('click',function(){
     var txt=$('bibText').innerText.replace(/^Copy\s*/,'');
     navigator.clipboard.writeText(txt).then(function(){ $('bibCopy').textContent='Copied'; setTimeout(function(){$('bibCopy').textContent='Copy';},1500); });
