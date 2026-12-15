@@ -132,14 +132,31 @@
   .ap-cell img{width:100%;display:block;}
 
 
-  /* qualitative comparison (wide) */
-  section#results{max-width:1480px;}
-  .qual-wrap{overflow-x:auto;}
-  .qual-scroll{min-width:900px;}
-  .qual-heads{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:10px;text-align:center;}
-  .qual-heads div{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
-  .qual-heads div.ours{color:var(--accent);font-weight:700;}
-  .qual-img{width:100%;display:block;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);}
+
+
+  /* qualitative comparison: scene tabs + slider */
+  .q-tabs,.q-methods{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px;}
+  .q-tabs button,.q-methods button{
+    font-family:var(--mono);font-size:12px;letter-spacing:0.05em;text-transform:uppercase;
+    padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;transition:all .15s;}
+  .q-tabs button:hover,.q-methods button:hover{border-color:#c7c7cb;color:var(--text);}
+  .q-tabs button.on{background:#111214;border-color:#111214;color:#fff;}
+  .q-methods button.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .q-hint{text-align:center;font-size:13px;color:var(--muted);margin:-6px 0 12px;}
+  .q-slider{position:relative;width:100%;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);cursor:ew-resize;user-select:none;touch-action:pan-y;}
+  .q-slider img{display:block;width:100%;pointer-events:none;}
+  .q-slider .q-left{position:absolute;inset:0;clip-path:inset(0 50% 0 0);}
+  .q-slider .q-left img{height:100%;object-fit:cover;}
+  .q-bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);transform:translateX(-1px);pointer-events:none;}
+  .q-knob{position:absolute;top:50%;left:50%;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:14px;color:#111214;pointer-events:none;}
+  .q-tag{position:absolute;top:12px;padding:4px 10px;border-radius:6px;background:rgba(17,18,20,.72);color:#fff;font-family:var(--mono);font-size:11.5px;letter-spacing:0.05em;text-transform:uppercase;pointer-events:none;}
+  .q-tag.l{left:12px;} .q-tag.r{right:12px;background:var(--accent);}
+  .q-zoom-title{text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin:26px 0 10px;}
+  .q-zoom{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .q-zoom figure img{border-radius:8px;}
+  .q-zoom figcaption{margin-top:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.05em;text-transform:uppercase;}
+  .q-zoom figure.ours figcaption{color:var(--accent);font-weight:700;}
+  @media(max-width:640px){.q-zoom{grid-template-columns:1fr;}}
 
   /* results */
   .results-figure{margin-top:8px;}
@@ -263,15 +280,65 @@
 <section id="results">
   <div class="kicker">Qualitative Comparison</div>
   <h2 class="sec-title">Exposure Correction Results</h2>
-  <p class="sec-desc">Visual comparison with recent exposure correction methods on MSEC test images. Each red box is enlarged in the row below it. Expert C is the expert-retouched reference.</p>
-  <div class="qual-wrap">
-    <div class="qual-scroll">
-      <div class="qual-heads">
-        <div>Input</div><div>FECNet</div><div>CSEC</div><div>Exposure-slot</div><div>CoTF</div><div class="ours">Ours</div><div>Expert C</div>
-      </div>
-      <img class="qual-img" src="figure/qualitative_comparison_body.jpg" alt="Qualitative comparison of exposure correction methods">
+  <p class="sec-desc">Visual comparison with recent exposure correction methods on MSEC test images. Pick a scene and a method, then drag the slider to compare it with ours. Expert C is the expert-retouched reference.</p>
+
+  <div class="container">
+    <div class="q-tabs" id="qTabs">
+      <button data-s="1" class="on">Scene 1</button><button data-s="2">Scene 2</button><button data-s="3">Scene 3</button>
+    </div>
+    <div class="q-methods" id="qMethods">
+      <button data-m="input" class="on">Input</button><button data-m="fecnet">FECNet</button><button data-m="csec">CSEC</button><button data-m="expslot">Exposure-slot</button><button data-m="cotf">CoTF</button><button data-m="expert">Expert C</button>
+    </div>
+    <p class="q-hint">← drag to compare →</p>
+
+    <div class="q-slider" id="qSlider">
+      <img id="qRight" src="figure/qual/s1_ours.jpg" alt="Ours">
+      <div class="q-left" id="qLeftWrap"><img id="qLeft" src="figure/qual/s1_input.jpg" alt="Compared method"></div>
+      <div class="q-bar" id="qBar"></div><div class="q-knob" id="qKnob">⇆</div>
+      <span class="q-tag l" id="qTagL">Input</span><span class="q-tag r">Ours</span>
+    </div>
+
+    <div class="q-zoom-title">Zoom-in of the red box</div>
+    <div class="q-zoom">
+      <figure><img id="qZoomL" src="figure/qual/s1_input_zoom.jpg" alt="Zoom of compared method"><figcaption id="qZoomCapL">Input</figcaption></figure>
+      <figure class="ours"><img id="qZoomR" src="figure/qual/s1_ours_zoom.jpg" alt="Zoom of ours"><figcaption>Ours</figcaption></figure>
     </div>
   </div>
+
+  <script>
+  (function(){
+    var scene='1', method='input', names={input:'Input',fecnet:'FECNet',csec:'CSEC',expslot:'Exposure-slot',cotf:'CoTF',expert:'Expert C'};
+    var $=function(id){return document.getElementById(id);};
+    function render(){
+      $('qRight').src='figure/qual/s'+scene+'_ours.jpg';
+      $('qLeft').src='figure/qual/s'+scene+'_'+method+'.jpg';
+      $('qZoomL').src='figure/qual/s'+scene+'_'+method+'_zoom.jpg';
+      $('qZoomR').src='figure/qual/s'+scene+'_ours_zoom.jpg';
+      $('qTagL').textContent=names[method]; $('qZoomCapL').textContent=names[method];
+    }
+    function pick(boxId,attr,set){
+      var box=$(boxId);
+      box.addEventListener('click',function(e){
+        var b=e.target.closest('button'); if(!b) return;
+        box.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on'); set(b.dataset[attr]); render();
+      });
+    }
+    pick('qTabs','s',function(v){scene=v;});
+    pick('qMethods','m',function(v){method=v;});
+    var sl=$('qSlider'), drag=false;
+    function move(x){
+      var r=sl.getBoundingClientRect(), p=Math.max(0,Math.min(1,(x-r.left)/r.width))*100;
+      $('qLeftWrap').style.clipPath='inset(0 '+(100-p)+'% 0 0)';
+      $('qBar').style.left=p+'%'; $('qKnob').style.left=p+'%';
+    }
+    sl.addEventListener('pointerdown',function(e){drag=true;move(e.clientX);});
+    window.addEventListener('pointermove',function(e){if(drag)move(e.clientX);});
+    window.addEventListener('pointerup',function(){drag=false;});
+    // preload
+    ['1','2','3'].forEach(function(s){Object.keys(names).concat(['ours']).forEach(function(m){(new Image()).src='figure/qual/s'+s+'_'+m+'.jpg';});});
+  })();
+  </script>
 </section>
 
 <footer>© 2026 the authors.</footer>
