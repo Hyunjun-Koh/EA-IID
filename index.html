@@ -131,6 +131,16 @@
   .ap-cell{border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#fff;}
   .ap-cell img{width:100%;display:block;}
 
+
+  /* qualitative comparison (wide) */
+  section#results{max-width:1480px;}
+  .qual-wrap{overflow-x:auto;}
+  .qual-scroll{min-width:900px;}
+  .qual-heads{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:10px;text-align:center;}
+  .qual-heads div{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+  .qual-heads div.ours{color:var(--accent);font-weight:700;}
+  .qual-img{width:100%;display:block;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);}
+
   /* results */
   .results-figure{margin-top:8px;}
 
@@ -251,13 +261,16 @@
 </section>
 
 <section id="results">
-  <div class="kicker">Benchmark</div>
+  <div class="kicker">Qualitative Comparison</div>
   <h2 class="sec-title">Exposure Correction Results</h2>
-  <p class="sec-desc">Qualitative comparison against state-of-the-art exposure correction methods, evaluated against expert-retouched references.</p>
-  <div class="container results-figure">
-    <figure>
-      <img src="figure/qualitative_comparison.jpg" alt="Exposure correction results comparison">
-    </figure>
+  <p class="sec-desc">Visual comparison with recent exposure correction methods on MSEC test images. Each red box is enlarged in the row below it. Expert C is the expert-retouched reference.</p>
+  <div class="qual-wrap">
+    <div class="qual-scroll">
+      <div class="qual-heads">
+        <div>Input</div><div>FECNet</div><div>CSEC</div><div>Exposure-slot</div><div>CoTF</div><div class="ours">Ours</div><div>Expert C</div>
+      </div>
+      <img class="qual-img" src="figure/qualitative_comparison_body.jpg" alt="Qualitative comparison of exposure correction methods">
+    </div>
   </div>
 </section>
 
