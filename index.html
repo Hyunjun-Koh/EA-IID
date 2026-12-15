@@ -51,7 +51,7 @@
   .btn.disabled{opacity:.55;pointer-events:none;}
   .btn svg{width:16px;height:16px;}
 
-  .teaser{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#000;}
+  .teaser{border-radius:var(--radius);overflow:hidden;background:#fff;}
   .teaser img{width:100%;display:block;}
   .teaser-caption{font-size:14px;color:var(--muted);text-align:center;max-width:700px;margin:14px auto 0;}
 
@@ -137,6 +137,20 @@
   .q-zoom figcaption{margin-top:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.05em;text-transform:uppercase;}
   .q-zoom figure.ours figcaption{color:var(--accent);font-weight:700;}
   @media(max-width:640px){.q-zoom{grid-template-columns:1fr;}}
+
+
+  /* results on dark band */
+  .band-results .q-tabs button,.band-results .q-methods button{background:#1c1d22;border-color:#2b2c33;color:#a9abb2;}
+  .band-results .q-tabs button:hover,.band-results .q-methods button:hover{border-color:#5a5c66;color:#fff;}
+  .band-results .q-tabs button.on{background:#fff;border-color:#fff;color:var(--ink);}
+  .band-results .q-methods button.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .band-results .q-hint,.band-results .q-zoom-title{color:#a9abb2;}
+  .band-results .q-slider{border-color:#2b2c33;box-shadow:none;}
+  .band-results .q-zoom figure img{border-color:#2b2c33;box-shadow:none;}
+  .band-results .q-zoom figcaption{color:#d6d7db;}
+  .band-results .q-zoom figure.ours figcaption{color:#f3c27a;}
+  .band-results .q-tag.r{background:var(--accent);}
+  .band + footer{border-top:none;}
 
   /* bibtex */
   .bib{position:relative;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;font-family:var(--mono);font-size:13px;line-height:1.65;overflow-x:auto;white-space:pre;color:#2b2c30;}
@@ -282,6 +296,7 @@
   </div>
 </section>
 
+<div class="band band-results">
 <section id="results">
   <div class="kicker">Qualitative Comparison</div>
   <h2 class="sec-title">Exposure Correction Results</h2>
@@ -345,6 +360,7 @@
   })();
   </script>
 </section>
+</div>
 
 <section id="bibtex">
   <div class="kicker">Citation</div>
