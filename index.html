@@ -217,7 +217,7 @@
 <section id="dial">
   <div class="kicker">Interactive</div>
   <h2 class="sec-title">Exposure Dial</h2>
-  <p class="sec-desc">Drag the dial from dark to bright. The input and shading follow the exposure, while the predicted albedo Â stays almost the same.</p>
+  <p class="sec-desc">Drag the dial from dark to bright. Only the input changes: EIAM keeps the albedo Â fixed, ECSM calibrates the shading Ŝ to the canonical exposure, and the corrected output Î stays consistent across all five exposures.</p>
   <div class="container">
     <div class="dial-top">
       <div class="seg" id="dialScene"><button data-s="cafe" class="on">Cafe</button><button data-s="doll">Doll</button></div>
@@ -228,10 +228,10 @@
       <div class="ev-ticks" id="dialTicks"><span class="on">Exposure 1</span><span>2</span><span>3</span><span>4</span><span>Exposure 5</span></div>
     </div>
     <div class="dial-grid">
-      <div class="panel"><img id="dI" src="figure/dial/cafe_I1.jpg" alt="Input"><span class="lab">Input I</span></div>
-      <div class="panel key"><img id="dA" src="figure/dial/cafe_A1.jpg" alt="Predicted albedo"><span class="lab">Albedo Â · invariant</span></div>
-      <div class="panel"><img id="dS" src="figure/dial/cafe_S1.jpg" alt="Predicted shading"><span class="lab">Shading Ŝ</span></div>
-      <div class="panel"><img id="dR" src="figure/dial/cafe_R1.jpg" alt="Reconstruction"><span class="lab">Reconstruction Î</span></div>
+      <div class="panel key"><img id="dI" src="figure/dial/cafe_I1.jpg" alt="Input"><span class="lab">Input I · changes</span></div>
+      <div class="panel"><img id="dA" src="figure/dial/cafe_A1.jpg" alt="Predicted albedo"><span class="lab">Albedo Â</span></div>
+      <div class="panel"><img id="dS" src="figure/dial/cafe_S1.jpg" alt="Predicted shading"><span class="lab">Calibrated shading Ŝ</span></div>
+      <div class="panel"><img id="dR" src="figure/dial/cafe_R1.jpg" alt="Corrected output"><span class="lab">Corrected output Î</span></div>
     </div>
     <p class="dial-note">Five bracketed exposures from the MSEC dataset.</p>
   </div>
